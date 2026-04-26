@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-emoji">💊</div>
+    <h1>Trouvez les infos
+        <span class="accent">Clés</span> sur vos médicaments
+    </h1>
+
+    {% if erreur %}
+        <p class="erreur"> {{ erreur }} </p>
+    {% endif %}
+
+    <form action="/resultat" method="POST">
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" name="medicament" placeholder="Rechercher...">
+        </div>
+        <button type="submit" class="btn-rechercher">Rechercher</button>
+    </form>
+</section>
+
+<h2 class="titre-cartes">💊 Médicaments fréquents</h2>
+
+<!-- CARTES EXEMPLES -->
+<section class="section-cartes">
+    <a href="/recherche/paracetamol" class="card">
+        <strong>Paracétamol</strong><span>Antidouleur</span><span>→</span>
+    </a>
+    <a href="/recherche/amoxicillin" class="card">
+        <strong>Amoxicilline</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/ibuprofen" class="card">
+        <strong>Ibuprofène</strong><span>Anti-inflam.</span><span>→</span>
+    </a>
+    <a href="/recherche/artemether" class="card">
+        <strong>Artemether</strong><span>Antipaludéen</span><span>→</span>
+    </a>
+    <a href="/recherche/quinine" class="card">
+        <strong>Quinine</strong><span>Antipaludéen</span><span>→</span>
+    </a>
+    <a href="/recherche/metronidazole" class="card">
+        <strong>Métronidazole</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/trimethoprim" class="card">
+        <strong>Cotrimoxazole</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/omeprazole" class="card">
+        <strong>Oméprazole</strong><span>Gastrique</span><span>→</span>
+    </a>
+    <a href="/recherche/diclofenac" class="card">
+        <strong>Diclofénac</strong><span>Anti-inflam.</span><span>→</span>
+    </a>
+    <a href="/recherche/ampicillin" class="card">
+        <strong>Ampicilline</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/doxycycline" class="card">
+        <strong>Doxycycline</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/ciprofloxacin" class="card">
+        <strong>Ciprofloxacine</strong><span>Antibiotique</span><span>→</span>
+    </a>
+    <a href="/recherche/albuterol" class="card">
+        <strong>Salbutamol</strong><span>Asthme</span><span>→</span>
+    </a>
+    <a href="/recherche/amlodipine" class="card">
+        <strong>Amlodipine</strong><span>Tension</span><span>→</span>
+    </a>
+    <a href="/recherche/metformin" class="card">
+        <strong>Metformine</strong><span>Diabète</span><span>→</span>
+    </a>
+    <a href="/recherche/prednisolone" class="card">
+        <strong>Prednisolone</strong><span>Corticoïde</span><span>→</span>
+    </a>
+    <a href="/recherche/loratadine" class="card">
+        <strong>Loratadine</strong><span>Allergie</span><span>→</span>
+    </a>
+    <a href="/recherche/ascorbic%20acid" class="card">
+        <strong>Vitamine C</strong><span>Vitamine</span><span>→</span>
+    </a>
+    <a href="/recherche/ferrous%20sulfate" class="card">
+        <strong>Fer (sulfate)</strong><span>Anémie</span><span>→</span>
+    </a>
+    <a href="/recherche/zinc%20sulfate" class="card">
+        <strong>Zinc</strong><span>Complément</span><span>→</span>
+    </a>
+</section>
+
+
+{% endblock %}

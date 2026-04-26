@@ -1,0 +1,204 @@
+/* ===== PALETTE FIGMA ===== */
+:root {
+    --fond:    #ebfcfb;
+    --cartes:  #cedfd9;
+    --accent:  #9b6a6c;
+    --texte:   #5f5449;
+    --bleu:    #2D6BE4;
+    --blanc:   #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    color-scheme: light; /* ← force le mode clair */
+}
+
+body {
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: sans-serif;
+    margin: 0 auto;
+
+    /* STICKY FOOTER */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* ← prend tout l'espace disponible */
+}
+
+/* RESPONSIVE */
+.container {
+    max-width: 390px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 600px;
+    }
+    .hero h1 { font-size: 32px; }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 800px;
+    }
+    .section-cartes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background-color: var(--fond);
+    border-bottom: 1px solid var(--cartes);
+    height: 56px;
+}
+.logo { color: var(--bleu); font-weight: bold; font-size: 18px; }
+
+/* HERO */
+.hero {
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.hero-emoji { font-size: 40px; text-align: center; }
+.hero h1 { font-size: 24px; font-weight: normal; }
+.hero h1 .accent { color: var(--bleu); font-weight: bold; }
+
+/* SEARCH */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--texte);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--blanc);
+}
+.search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+}
+
+/* BOUTON */
+.btn-rechercher {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CORRECT ✅ — grille 2 colonnes */
+.section-cartes {
+    padding: 0 20px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* ← 2 colonnes égales */
+    gap: 12px;
+}
+
+/* CORRECT ✅ */
+.card {
+    display: flex;
+    flex-direction: column;      /* ← vertical dans la carte */
+    align-items: flex-start;     /* ← aligné à gauche */
+    justify-content: center;
+    background: var(--cartes);
+    padding: 16px;
+    border-radius: 12px;
+    height: 80px;
+    text-decoration: none;
+    color: var(--texte);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    gap: 4px;
+}
+
+.card:hover {
+    background: #b8cec8;
+}
+
+/* Cacher la flèche → pas utile en grille */
+.card span:last-child {
+    display: none;
+}
+
+/* ERREUR */
+.erreur { color: red; font-size: 14px; }
+
+/* FOOTER */
+.footer {
+    background-color: var(--bleu);
+    color: var(--blanc);
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer a {
+    color: var(--blanc);
+    text-decoration: underline;
+}
+
+.footer a:hover {
+    color: var(--cartes);
+}
+
+/* CARTE RÉSULTAT */
+.card-resultat {
+    background: var(--cartes);
+    border-radius: 12px;
+    padding: 16px;
+}
+.card-resultat h3 {
+    color: var(--bleu);
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.card-resultat p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.titre-cartes {
+    padding: 0 20px 12px;
+    font-size: 16px;
+    color: var(--texte);
+    font-weight: bold;
+}
+
+/* CARTE HISTORIQUE */
+.card-historique {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+}
+
+.card-historique span {
+    font-size: 11px;
+    color: #888;
+}

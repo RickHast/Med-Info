@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>🕐 Historique des <span class="accent">recherches</span></h1>
+
+    {% if recherches %}
+        <section class="section-cartes">
+            {% for r in recherches %}
+                <a href="/recherche/{{ r['nom_recherche'] }}" class="card card-historique">
+                    <strong>{{ r['nom_recherche'] }}</strong>
+                    <span>{{ r['date_recherche'] }}</span>
+                </a>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p>Aucune recherche effectuée pour le moment.</p>
+    {% endif %}
+
+    <a href="/" class="btn-rechercher"
+    style="text-align: center; text-decoration: none; display: block; margin-top: 24px;">
+        ← Retour à l'accueil
+    </a>
+
+</section>
+
+{% endblock %}

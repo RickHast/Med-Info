@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med-Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <span class="hamburger">☰</span>
+        <span class="logo">Med-Info</span>
+        <span class="nav-icon">💊</span>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Med-Info</p>
+        <p>
+            <a href="/a-propos">À propos</a> | 
+            <a href="/historique">Historique</a> | 
+            +228 97-17-73-73
+        </p>
+    </footer>
+    
+</body>
+</html>
